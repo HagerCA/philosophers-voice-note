@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Philosopher's Voice Note · Christopher Hager</title>
+<style>
+@font-face{font-family:'Space Grotesk';src:url('./fonts/SpaceGrotesk-a57c9413.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/SpaceGrotesk-e911c2d9.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-f6298972.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-151a53ae.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Instrument Serif';src:url('./fonts/InstrumentSerif-99cc6edf.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Instrument Serif';src:url('./fonts/InstrumentSerif-fa1a1a83.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+
+:root{
+  --crown:#1B0C20; --paper:#1E1024; --panel:#26132D;
+  --ink:#EDE6DA; --soft:rgba(237,230,218,.72); --faint:rgba(237,230,218,.14);
+  --gold:#D9AE5E; --gold-dim:rgba(217,174,94,.35); --wine:#E7A2C1; --teal:#8FC1C0;
+  --display:'Instrument Serif',Georgia,serif;
+  --head:'Space Grotesk',"Helvetica Neue",Arial,sans-serif;
+  --body:'DM Sans',-apple-system,"Segoe UI",Roboto,sans-serif;
+  --size:24px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--size);scroll-behavior:smooth;scroll-padding-top:3.4rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+p{margin:0 0 .6rem}
+
+/* ---------- hero ---------- */
+header{position:relative;overflow:hidden;text-align:center;padding:2.4rem 1.2rem 2rem;
+  background:radial-gradient(ellipse at 50% 120%,#7C2D50 0%,#3B1A4C 38%,#1B0C20 78%)}
+.stone{width:120px;height:120px;margin:0 auto 1rem;position:relative}
+.stone span{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);opacity:0;animation:ring 6s ease-out infinite}
+.stone span:nth-child(2){animation-delay:2s}.stone span:nth-child(3){animation-delay:4s}
+.stone svg{position:absolute;left:50%;top:50%;width:64px;transform:translate(-50%,-50%)}
+.stone .bar-w{fill:#A9A2B0;animation:gild 6s ease-in-out infinite}
+.stone .bar-w:nth-child(2){animation-delay:.2s}.stone .bar-w:nth-child(3){animation-delay:.4s}
+.stone .bar-w:nth-child(4){animation-delay:.6s}.stone .bar-w:nth-child(5){animation-delay:.8s}
+@keyframes ring{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes gild{0%,30%{fill:#8D8594}55%,100%{fill:#D9AE5E}}
+.eyebrow{font-family:var(--head);font-size:.46rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 .5rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.02;margin:0}
+h1 em{color:var(--gold)}
+header .sub{max-width:27em;margin:.9rem auto 0;color:var(--soft);font-size:.7rem}
+header .sub b{color:var(--ink);font-weight:600}
+
+/* ---------- control bar ---------- */
+.bar{position:sticky;top:0;z-index:10;background:rgba(30,16,36,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--faint);
+  display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;justify-content:center;padding:.45rem .8rem;
+  font-family:var(--head);font-size:.44rem;letter-spacing:.14em;text-transform:uppercase}
+.count{color:var(--gold)}
+.count b{font-weight:600}
+.tools{display:inline-flex;gap:.3rem}
+.tools button{cursor:pointer;border:1px solid rgba(237,230,218,.3);background:transparent;border-radius:999px;padding:.3em .8em;letter-spacing:.12em;text-transform:uppercase}
+.tools button:hover{border-color:var(--gold);color:var(--gold)}
+
+main{max-width:36rem;margin:0 auto;padding:.4rem 1.2rem 3rem}
+
+.when{margin:1.6rem 0 0;padding:.8rem 1rem;border-radius:14px;border:1px solid var(--faint);background:rgba(0,0,0,.18);font-size:.8rem}
+.when .k{display:block;font-family:var(--head);font-size:.4rem;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin-bottom:.2rem}
+
+/* ---------- piece headers ---------- */
+.piece-head{margin:2.4rem 0 0;text-align:center}
+.piece-head p{font-family:var(--head);font-size:.46rem;letter-spacing:.34em;text-transform:uppercase;color:var(--wine);margin:0}
+.piece-head h2{font-family:var(--display);font-weight:400;font-size:2rem;margin:.1rem 0 0}
+.piece-head p.how{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:.7rem;color:var(--soft);margin:.3rem auto 0;max-width:26em}
+
+/* ---------- the five moves ---------- */
+.move{margin:1rem 0 0;border:1px solid var(--faint);border-radius:18px;background:var(--panel);overflow:hidden;transition:opacity .3s}
+.move-head{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;cursor:pointer;user-select:none}
+.move-head input{appearance:none;-webkit-appearance:none;flex:0 0 1.35rem;height:1.35rem;border:1.5px solid var(--gold);border-radius:6px;cursor:pointer;position:relative;margin:0}
+.move-head input:checked{background:var(--gold)}
+.move-head input:checked::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--crown);font-size:.85rem;font-weight:700}
+.n{font-family:var(--head);font-size:.5rem;color:var(--gold);letter-spacing:.1em}
+.move-title{flex:1;min-width:0}
+.move-title h3{margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.15}
+.move-title .meta{display:block;font-family:var(--head);font-size:.4rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:.15rem}
+.move-body{padding:.6rem 1.2rem 1rem;border-top:1px solid var(--faint)}
+.move-body p{font-size:.95rem}
+.move.done{opacity:.55}
+.move.done h3{text-decoration:line-through;text-decoration-color:var(--gold)}
+.move.collapsed .move-body{display:none}
+.move.gold{border-color:var(--gold-dim);background:radial-gradient(ellipse at 50% 0%,rgba(217,174,94,.12) 0%,rgba(217,174,94,0) 55%),#24122C}
+.hint{font-size:.72rem !important;color:var(--soft)}
+.spell{font-family:var(--display);font-size:1.25rem;line-height:1.45;color:var(--ink);margin:.4rem 0 .6rem;padding-left:.9rem;border-left:2px solid var(--gold)}
+.spell em{color:var(--gold);font-style:italic}
+
+.cast{display:none;text-align:center;margin:1.2rem 0 0;font-family:var(--display);font-size:1.3rem;color:var(--gold)}
+.cast.on{display:block}
+
+/* ---------- piece 2 ---------- */
+.follow{margin:1rem 0 0;border:1px solid var(--gold-dim);border-radius:18px;background:var(--panel);overflow:hidden}
+.follow-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--faint)}
+.follow-bar span{font-family:var(--head);font-size:.4rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.copy{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--crown);border-radius:999px;padding:.45em 1.4em;
+  font-family:var(--head);font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.copy:hover{filter:brightness(1.08)}
+.copy.ok{background:transparent;color:var(--gold)}
+#msg{margin:0;padding:1rem 1.2rem 1.2rem;font-family:var(--body);font-size:.88rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+
+footer{text-align:center;padding:2rem 1rem 3rem;color:var(--soft);font-size:.6rem}
+footer img{width:150px;opacity:.8;display:block;margin:0 auto .8rem}
+
+@media (max-width:700px){:root{--size:20px}}
+@media (prefers-reduced-motion:reduce){.stone span{animation:none;opacity:.5}.stone .bar-w{animation:none;fill:#D9AE5E}}
+@media print{.bar,.copy{display:none}.move.collapsed .move-body{display:block}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stone" aria-hidden="true"><span></span><span></span><span></span>
+    <svg viewBox="0 0 64 40"><g>
+      <rect class="bar-w" x="4" y="14" width="6" height="12" rx="3"/>
+      <rect class="bar-w" x="16" y="6" width="6" height="28" rx="3"/>
+      <rect class="bar-w" x="29" y="0" width="6" height="40" rx="3"/>
+      <rect class="bar-w" x="42" y="8" width="6" height="24" rx="3"/>
+      <rect class="bar-w" x="54" y="15" width="6" height="10" rx="3"/>
+    </g></svg>
+  </div>
+  <p class="eyebrow">An alchemy in five moves</p>
+  <h1>The Philosopher's<br><em>Voice Note</em></h1>
+  <p class="sub">The old alchemists spent their lives hunting the stone that turns lead into gold. Turns out it was a 90-second voice note. <b>Lead in, container out.</b></p>
+</header>
+
+<div class="bar">
+  <span class="count" id="count"><b>0</b> of 5 moves</span>
+  <span class="tools">
+    <button type="button" id="smaller" aria-label="Smaller text">A&minus;</button>
+    <button type="button" id="bigger" aria-label="Bigger text">A+</button>
+    <button type="button" id="reset" title="Clear every tick for the next voice note">New note</button>
+  </span>
+</div>
+
+<main>
+
+<div class="when">
+  <span class="k">When to cast it</span>
+  The second or third long voice note on the same thing. The first one gets a normal reply: receiving it is the gift. When it comes back again, it's the same problem in a different form, and it's time to open the door.
+</div>
+
+<!-- =================================================================== -->
+<div class="piece-head"><p>Piece one</p><h2>The voice note</h2>
+  <p class="how">About 60 to 90 seconds. Say it, don't read it. Tick each move as you land it.</p></div>
+
+<section class="move" id="m1">
+  <div class="move-head"><input type="checkbox" aria-label="Done: Receive first"><span class="n">01</span>
+    <div class="move-title"><h3>Receive first</h3><span class="meta">The gift, before anything else</span></div></div>
+  <div class="move-body">
+    <p>You heard every word, and you loved getting it. Name the one thing that landed.</p>
+    <p class="hint">Say it back to them in their own words, so they know it was received.</p>
+  </div>
+</section>
+
+<section class="move" id="m2">
+  <div class="move-head"><input type="checkbox" aria-label="Done: Name the pattern"><span class="n">02</span>
+    <div class="move-title"><h3>Name the pattern</h3><span class="meta">Same problem, different form</span></div></div>
+  <div class="move-body">
+    <p>This is the same thing showing up in a different form. We keep circling it in voice notes, and a voice note can only meet this week's version.</p>
+  </div>
+</section>
+
+<section class="move" id="m3">
+  <div class="move-head"><input type="checkbox" aria-label="Done: Say what's missing"><span class="n">03</span>
+    <div class="move-title"><h3>Say what's missing</h3><span class="meta">The commitment and the rhythm</span></div></div>
+  <div class="move-body">
+    <p>It isn't love, and it isn't wisdom. It's the commitment and the rhythm: sitting down together for an hour, the back-and-forth, the follow-up, the space to actually feel what's moving through you.</p>
+  </div>
+</section>
+
+<section class="move" id="m4">
+  <div class="move-head"><input type="checkbox" aria-label="Done: Voice notes don't go away"><span class="n">04</span>
+    <div class="move-title"><h3>Voice notes don't go away</h3><span class="meta">They get a home</span></div></div>
+  <div class="move-body">
+    <p>Inside a container, voice notes between sessions are part of it. Nothing they love gets taken away. It gets a home.</p>
+  </div>
+</section>
+
+<section class="move gold" id="m5">
+  <div class="move-head"><input type="checkbox" aria-label="Done: Close the line"><span class="n">05</span>
+    <div class="move-title"><h3>Close the line</h3><span class="meta">In your words</span></div></div>
+  <div class="move-body">
+    <p class="spell">"The only thing missing here is the intent that you are looking to move through this thing. The commitment. You don't need to commit to me, <em>commit to yourself.</em> If that's with me, if that's with somebody else, whoever feels aligned, stop wasting your own time and start committing your time to somebody who will help you with your accountability, feeling seen, and feeling heard. I don't care if it's me. I care that you get in the container that is going to allow you to live your life feeling <em>alive, aligned, and awakened.</em>"</p>
+  </div>
+</section>
+
+<p class="cast" id="cast">Lead in. Gold out. Now send piece two. &#10022;</p>
+
+<!-- =================================================================== -->
+<div class="piece-head"><p>Piece two</p><h2>The follow-up</h2>
+  <p class="how">Sent right after the voice note, so they have something to come back to.</p></div>
+
+<div class="follow">
+  <div class="follow-bar"><span>For WhatsApp</span><button class="copy" type="button" id="copy">Copy</button></div>
+<pre id="msg">Here's what I was talking about 🙏
+
+When we talk as friends, it's a chance to talk it through. When you're in a container, there's an energy exchange, and with it a responsibility and a current that makes you want to go further. That's what moves us past the same problem in a different form.
+
+What the container holds:
+• About three sessions a month, 60 or 90 minutes, with a week off built in to integrate
+• Every session recorded, with a written summary after
+• Voice notes between sessions, welcome (weekdays, inside my hours)
+• Your Soul Family Blueprint and The Living Arcana
+
+Everything is here, prices included: cahager.com/door
+
+No pitch. If it's with me, beautiful. If it's with someone else, beautiful. Just get in the container. 🔥</pre>
+</div>
+
+</main>
+
+<footer>
+  <img src="./assets/logo-inline-light.png" alt="Christopher Hager">
+  The Philosopher's Voice Note · v1.0 · December 2, 2026
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var K={size:'pvn-size',done:'pvn-done'};
+  function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* text size */
+  var size=parseFloat(get(K.size,''))||null;
+  function applySize(){if(size)root.style.setProperty('--size',size+'px')}
+  function cur(){return size||parseFloat(getComputedStyle(root).fontSize)}
+  applySize();
+  document.getElementById('bigger').onclick=function(){size=Math.min(cur()+2,40);set(K.size,size);applySize()};
+  document.getElementById('smaller').onclick=function(){size=Math.max(cur()-2,14);set(K.size,size);applySize()};
+
+  /* the five moves: tick folds a move and opens the next; remembered across a refresh */
+  var moves=[].slice.call(document.querySelectorAll('.move'));
+  var done=JSON.parse(get(K.done,'{}'));
+  function update(){
+    var n=0;moves.forEach(function(m){if(done[m.id])n++});
+    document.querySelector('#count b').textContent=n;
+    document.getElementById('cast').classList.toggle('on',n===moves.length);
+    set(K.done,JSON.stringify(done));
+  }
+  moves.forEach(function(m,i){
+    var box=m.querySelector('input');
+    if(done[m.id]){box.checked=true;m.classList.add('done','collapsed')}
+    box.addEventListener('click',function(e){e.stopPropagation()});
+    box.addEventListener('change',function(){
+      done[m.id]=box.checked;
+      m.classList.toggle('done',box.checked);m.classList.toggle('collapsed',box.checked);
+      if(box.checked){var nx=moves[i+1];if(nx&&!done[nx.id]){nx.classList.remove('collapsed');nx.scrollIntoView({behavior:'smooth',block:'start'})}}
+      update();
+    });
+    m.querySelector('.move-head').addEventListener('click',function(){m.classList.toggle('collapsed')});
+  });
+  update();
+
+  document.getElementById('reset').onclick=function(){
+    done={};moves.forEach(function(m){m.querySelector('input').checked=false;m.classList.remove('done','collapsed')});
+    update();window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  /* copy piece two */
+  var b=document.getElementById('copy');
+  b.onclick=function(){
+    var txt=document.getElementById('msg').textContent;
+    function ok(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1800)}
+    function fallback(){var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fallback)}else{fallback()}
+  };
+})();
+</script>
+</body>
+</html>
